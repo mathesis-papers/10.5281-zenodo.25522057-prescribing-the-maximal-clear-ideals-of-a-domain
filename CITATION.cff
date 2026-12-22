@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Prescribing the maximal clear ideals of a domain"
+authors:
+  - name: "Wenlin Zhang"
+  - name: "The Omega Institute"
+date-released: "2026-12-22"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/lean4human-53aeabca04060aed8341b5e6c2580b012472435f6d4f5eba6bd7ae13b3646ea0?version=1"
+doi: "10.5281/zenodo.25522058"
+license: "CC-BY-4.0"

@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\hypersetup{pdftitle={Prescribing the maximal clear ideals of a domain},pdfauthor={Wenlin Zhang, The Omega Institute},pdfsubject={Mathematics, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Prescribing the maximal clear ideals of a domain}
+\author{Wenlin Zhang\thanks{National University of Singapore and Chrono AI, Singapore.
+\href{https://orcid.org/0009-0005-2414-7968}{ORCID 0009-0005-2414-7968}.}
+\and The Omega Institute\thanks{The Omega Institute is an independent research institute within Chrono AI.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Romaniv asked whether sums of clear ideals are clear. We construct a
+countable domain \(T\) whose only maximal clear ideals are \(2T\)
+and \(3T\). Their sum is the whole ring, yet 5 is not clear. More generally,
+a finite nonempty family of incomparable primes in a countable domain
+can be extended to exactly the maximal clear ideals of a larger domain.
+The construction makes selected elements differences of units. Reduction
+modulo the selected primes detects which other elements can become clear.
+\end{abstract}
+
+\section{The question and the construction}
+
+An element is \emph{clear} if it is a sum of a unit and an element
+\(r\) satisfying \(r=rur\) for some unit \(u\)
+\cite[\S3]{ZDR}. In a commutative domain, cancellation gives \(ru=1\)
+when \(r\ne0\). Conversely, zero and every unit satisfy \(r=rur\)
+for a suitable unit \(u\). Thus an element of a commutative domain
+is clear exactly when it is a unit or a sum of two units.
+An ideal is clear if all its elements are clear in the ambient ring,
+which may itself be the ideal \cite[Definition 2.1]{CP}.
+
+Romaniv proves that every clear ideal lies in a maximal clear ideal
+and asks whether clear ideals are closed under sums
+\cite[Proposition 4.6 and \S6(4)]{R}. An earlier public construction
+by \texttt{@ElonSG} starts with \(\mathbb Q[x,y]\) and keeps \(x+y\)
+nonclear while making the extensions of \((x)\) and \((y)\) clear
+\cite{prior}. The arithmetic construction in the
+\href{https://github.com/lean4human/L4H-20261214-002336-AA54-RomanivClearIdealsClosedUnderSums/pull/2}{Lean4Human solution} starts with the integers instead.
+We give a common construction and determine \emph{all} maximal clear
+ideals in it. Maximality here is among clear ideals ordered by inclusion.
+
+\begin{theorem}\label{main}
+Let \(A\) be a countable commutative domain with identity and
+\(P_1,\ldots,P_r\) a nonempty finite family of pairwise incomparable
+prime ideals. There is a countable domain \(T\) containing \(A\) such
+that the maximal clear ideals of \(T\) are precisely \(P_iT\).
+Each is prime and contracts to \(P_i\). For \(c\in A\) outside their
+union, \(c\) is clear in \(T\) exactly when it is clear in \(A\).
+\end{theorem}
+
+Take \(A=\mathbb Z\), \(P_1=(2)\) and \(P_2=(3)\).
+The integer \(5\) lies outside both ideals and is neither a unit nor
+a sum of two units in \(\mathbb Z\), whose units are \(1,-1\).
+By the theorem \(5\) remains nonclear, although
+\(2T+3T=T\) since \(3-2=1\). This also shows why the existence of
+maximal clear ideals does not yield a largest one.
+
+\section{What one step preserves}
+
+Suppose \(B\) is a domain, \(P\) a prime ideal and \(a\in P\).
+For a fresh indeterminate \(X\), put
+\[
+ D=X(X-a),\qquad C=B[X,1/D]\subseteq\operatorname{Frac}(B[X]).
+\]
+Both factors of \(D\) are units in \(C\), so \(a=X-(X-a)\) is clear,
+including when \(a=0\). For \emph{every} prime \(Q\) of \(B\),
+\[
+ C/QC=(B/Q)[X,1/\overline D].
+\]
+Indeed, reduction of numerators and denominators is onto, and the
+monic denominator stays nonzero. A fraction maps to zero precisely
+when every numerator coefficient is in \(Q\). Consequently \(QC\)
+is prime and \(QC\cap B=Q\).
+
+\begin{lemma}\label{step}
+If \(c\in B\setminus P\) is clear in \(C\), it was clear in \(B\).
+Moreover, the image of every unit of \(C\) modulo \(PC\) is a
+nonzero Laurent monomial in \(X\).
+\end{lemma}
+\begin{proof}
+Write a unit as \(f/D^N\). Clearing an inverse \(h/D^M\) gives
+\(fh=D^{N+M}\) in \(B[X]\). Comparing leading coefficients shows
+that the leading coefficient of \(f\) is a unit of \(B\).
+In particular, if the original unit is a constant in \(B\), take
+\(N=0\) to see that it was a unit there.
+
+Reduction modulo \(P\) preserves the degree of \(f\), and
+\(\overline f\,\overline h=X^{2(N+M)}\). In a domain both the
+lowest and highest exponents of a nonzero product add. Their
+difference is zero here, so each factor is a monomial. Dividing
+by \(X^{2N}\) proves the assertion about units.
+
+If \(c\) is a sum of two units, use a common denominator and write
+\(f+g=cD^N\). The two nonzero monomials on the left after reduction
+sum to \(\overline c X^{2N}\ne0\). Distinct exponents would leave
+two terms, so both exponents equal \(2N\). As neither degree dropped,
+the coefficient of \(X^{2N}\) before reduction gives \(c\) as the sum
+of the two unit leading coefficients in \(B\).
+\end{proof}
+
+\section{Excluding every other maximal clear ideal}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Start with \(B_0=A\). At stage \(n\) choose \(a\) in one of the
+\(P_iB_n\) and apply the step above to obtain \(B_{n+1}\).
+Arrange that each element of each \(P_iB_s\) is eventually chosen.
+Indeed, on constructing \(B_s\) enumerate each of these ideals by
+indices \(k\ge0\), with repetitions if finite. Process triples
+\((s,k,i)\) in increasing order of \(s+k\), breaking ties in a fixed
+order. Before the triples with \(s+k=m\) there have been at least
+\(m\) steps, so \(B_s\) is available. Polynomial formation and
+localization preserve countability.
+
+The union \(T=\bigcup_n B_n\) is a countable domain. The quotient
+injections at every step give \(P_iT\cap B_s=P_iB_s\) and make
+\(T/P_iT\) a union of domains with injective transition maps.
+Here \(P_iT=\bigcup_n P_iB_n\) because ideal expressions are finite.
+Each of these primes is clear by the enumeration. For an element
+outside all of them, any witnesses to clearness in \(T\), including
+the required inverses, lie in one finite stage. Lemma~\ref{step}
+descends the witnesses' conclusion to any earlier stage containing
+the element. Clearness ascends because units stay units.
+
+It remains to exclude a clear ideal \(J\) contained in none of the
+\(P_iT\). Choose \(b_i\in J\setminus P_iT\) for each \(i\).
+At a stage containing all these elements use the next fresh variable
+\(X\) and form \(t=\sum_{i=1}^r b_iX^i\in J\). Modulo each extended
+prime the coefficient of \(X^i\) survives for its own index \(i\).
+Thus \(t\) lies outside all the extended primes.
+
+At the following step, with fresh variable \(Y\), form
+\(z=t(1+Y+Y^2)\in J\). Again \(z\) lies outside all the extended
+primes. Modulo the prime selected for this step, \(z\) has three
+nonzero terms in the Laurent polynomial ring, whereas a unit has one
+and a sum of two units has at most two by Lemma~\ref{step}.
+Thus \(z\) has no clear decomposition at this stage.
+The descent already proved rules out
+such a decomposition in \(T\), a contradiction.
+Every clear ideal therefore lies in some \(P_iT\), and these primes
+remain incomparable by contraction to \(A\).
+\end{proof}
+
+\paragraph{Formal verification.}
+The \href{https://github.com/lean4human/L4H-20261214-002336-AA54-RomanivClearIdealsClosedUnderSums/blob/4de828382da4a534c13406dde5b2c501d2a947be/lean/targets/proposition/Target.lean}{formal question} covers all
+nontrivial rings. Its \href{https://github.com/lean4human/L4H-20261214-002336-AA54-RomanivClearIdealsClosedUnderSums/blob/c8fb311997e6dceeb0924a0bf5a983cbf5c625eb/lean/proofs/proposition/Solution.lean}{checked disproof} uses the
+integer example, including the obstruction at \(5\). The general
+construction and the classification of maximal clear ideals are
+proved in this note.
+
+\paragraph{Acknowledgements.}
+Wenlin Zhang (\href{https://github.com/lean4human/L4H-20261214-002336-AA54-RomanivClearIdealsClosedUnderSums/pull/2}{\texttt{@AlyciaBHZ}}) submitted the Lean
+proof with Codex and prepared this note with Codex.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ZDR} B. V. Zabavsky, O. V. Domsha and O. M. Romaniv,
+\emph{Clear rings and clear elements}, Mat. Stud. \textbf{55} (2021), 3--9.
+\href{https://doi.org/10.30970/ms.55.1.3-9}{doi:10.30970/ms.55.1.3-9}.
+\bibitem{CP} Y. D. Cahyo and N. P. Puspita,
+\emph{Some characterizations of clear ideals}, Gulf J. Math.
+\textbf{24} (2026), no.~2, 1--15.
+\href{https://doi.org/10.56947/zpz4ss88}{doi:10.56947/zpz4ss88}.
+\bibitem{R} O. Romaniv,
+\emph{Clear rings, unit-regular stable range one, and Peirce--Schur decompositions},
+\href{https://arxiv.org/abs/2612.09557v1}{arXiv:2612.09557v1} (2026).
+\bibitem{prior} \texttt{@ElonSG}, \emph{Refute Romaniv's Question 6(4) on sums of clear ideals},
+\href{https://github.com/the-omega-institute/trureturing/issues/42567}{trureturing issue 42567},
+10 December 2026, with the
+\href{https://github.com/the-omega-institute/trureturing/issues/42567#issuecomment-7578488766}{one-step argument}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Wenlin Zhang and The Omega Institute.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
